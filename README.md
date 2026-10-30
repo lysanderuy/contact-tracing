@@ -66,6 +66,8 @@ contact-tracing/
 ├── config/
 │   └── db.php
 ├── database/
+│   ├── migrations/
+│   │   └── 001_remove_unused_visitor_columns.sql
 │   └── schema.sql
 ├── public/
 │   ├── assets/
@@ -75,6 +77,7 @@ contact-tracing/
 │   │   ├── admin_dashboard.css
 │   │   ├── admin_login.css
 │   │   ├── home.css
+│   │   ├── modal.css
 │   │   └── visitor_detail.css
 │   ├── index.php
 │   └── js/
@@ -83,6 +86,7 @@ contact-tracing/
 │       ├── confirmation.js
 │       ├── guest_entry.js
 │       ├── home.js
+│       ├── modal.js
 │       ├── register.js
 │       ├── utils.js
 │       ├── verify.js
@@ -99,10 +103,17 @@ contact-tracing/
 3. Create the `contact_tracing` database.
 4. Import `database/schema.sql`.
 5. Update `config/db.php` if your local credentials differ.
-6. Access the application:
+6. Create the admin account. Generate a password hash, then insert it:
+   ```bash
+   php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
+   ```
+   ```sql
+   INSERT INTO admins (username, password) VALUES ('admin', '<paste-hash-here>');
+   ```
+7. Access the application:
    - Visitor side: http://localhost/contact-tracing/public/
    - Admin login: http://localhost/contact-tracing/public/?page=admin_login
 
 ## Questions?
 
-For support or questions about CpE Contact Tracing, contact the CpE Office.
+For questions about CpE Contact Tracing, open an issue on this repository.

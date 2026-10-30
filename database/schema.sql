@@ -39,4 +39,4 @@ CREATE TABLE admins (
   created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Default admin account created via setup script (not seeded here for security)
+-- Admin account is not seeded here for security; see the README setup steps
